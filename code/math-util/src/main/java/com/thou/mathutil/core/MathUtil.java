@@ -19,20 +19,39 @@ public class MathUtil {
     21 giai thua tran kieu long
     bai nay quy uoc tinh n! trong khoang tu 0 -> 20
      */
+//    public static long getFactorial(int n){
+//        if(n < 0 || n > 20){
+//            throw new IllegalArgumentException("Invalid n. Must be in range [0..20]");
+//        }
+//        if(n == 0 || n == 1){
+//            return 1;
+//        }
+//        long product = 1; //bien tich luy, tich nhan don, thuat toan heo dat
+//        for(int i = 2; i <= n; i++){
+//            product *= i;
+//        }
+//        return product;
+//    }
+
+    //ctrl + shift + t de chon test
+
+    //Hoc de quy trong 30s - RECURSION
+    /*
+     Hien tuong goi lai chinh minh voi 1 quy mo khac
+     vd: con bup be nga, giong nhau va long trong nhau
+     */
+
     public static long getFactorial(int n){
-        if(n < 0 || n > 20){
+
+        if (n < 0 || n > 20) {
             throw new IllegalArgumentException("Invalid n. Must be in range [0..20]");
         }
+
         if(n == 0 || n == 1){
             return 1;
         }
-        long product = 1; //bien tich luy, tich nhan don, thuat toan heo dat
-        for(int i = 2; i <= n; i++){
-            product *= i;
-        }
-        return product;
-    }
 
-    //ctrl + shift + t de chon test
+        return n * getFactorial(n - 1); //cong thuc de quy
+    }
 
 }

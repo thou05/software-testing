@@ -65,4 +65,6 @@ class MathUtilDDTTest {
     public void testGetFactorialGivenRightArgumentReturnsWell(int n, long expected) {
         assertEquals(expected, MathUtil.getFactorial(n));
     }
+
+    //DDT: tach data ra khoi cau lẹnh kiem thu, tham so hoa data nay vao ham kiem thu
 }

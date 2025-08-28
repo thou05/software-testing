@@ -187,6 +187,77 @@ lệnh của linux
 	- tự động việc làm ở trên, ko chạy bằng cơm => ta cấu hình server và những thứ liên quan để tạo quy trình XANH ĐỎ 1 cách tự động 
 	- =>Rẽ nhánh đi làm: CI/CD/DEVOPS ko code app, code cho quy trình XANH ĐỎ, deploy lên server  - khai báo các hành động để từ code -> chất lượng code -> app -> lên server luôn
 
+- CI Tool: là phần mềm lắng nghe server code, coi có ai cập nhật code không, nếu có sẽ kích hoạt bộ unit test, kiểm tra xanh đỏ
+	- xanh -> ko vấn đề
+	- đỏ -> tự động gửi mail chửi tay dev vừa đưa code lên
+	- lặp lại liên tục quá trình này -> CI
+- ngày xưa, github chỉ làm vai trò server code, phần ci để tool khác lo: jenkins, circle ci, team city, bamboo ci...
+- hiện nay, github tích hợp luôn tool lắng nghe CI này vào trong github, gọi là github action
+
+- Tất cả các CI tool đều hoạt động dựa trên nguyên tắc
+	- nó có 1 tập lệnh cấu hình sẵn, mình lựa chọn thao tác muốn dùng
+	- vd: yêu cầu github báo cho tool biết ai vừa sửa code -> kích hoạt bộ lệnh gom code về máy server nào đó -> gọi người kiến ant biên dịch code đã gom -> chạy test -> ổn đóng gói .jar .war, ko ổn chửi
+	- toàn lệnh hoi
+		- lệnh qua UI, click các option
+		- gõ lệnh trong tập kịch bản, có đuôi mở rộng là `yml`, `.yaml`
+
+
+## Chơi CI với GitHub Actions
+- tạo tập lệnh `-script -file .yml` lưu kèm với prj để sau cứ ai sửa code, file này được chạy và xanh đỏ xuất hiện
+- Vấn đề: java project có nhiều style bố trí code khác nhau (code giống nhau - thư mục chưa code khác nhau) : ant, maven, gradle => file `yml` cũng phải viết khác nhau chút liên quan đến style bố trí code
+
+- workflow for maven
+```yml
+# This workflow will build a Java project with Maven, and cache/restore any dependencies to improve the workflow execution time
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-java-with-maven
+
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+name: Math Utility Project (CI included) | © 2025 by giáo.làng
+
+on:
+  push:
+    branches: [ "main" ]    # Lấy code từ nhánh main nếu có ai push code lên. Có thể thay bằng nhánh dev... 
+  pull_request:
+    branches: [ "main" ]    # Lấy code từ nhánh main nếu có ai gửi pull request. Có thể thay bằng nhánh dev...  
+
+
+jobs:
+  build:    # Những công việc dev làm thường ngày: lấy code, build, chạy test, đóng gói, gửi build, hosting...
+
+
+    runs-on: ubuntu-latest    # Mượn máy ảo-server Ubuntu trên xứ Mỹ để build, đóng gói app
+
+    steps:
+    - uses: actions/checkout@v4    # Lấy code từ kho main/dev thảy vào máy ảo của GitHub để chuẩn bị build app ở các bước phía dưới
+
+    - name: Set up JDK 24
+      uses: actions/setup-java@v3    # Khai báo cần dùng phiên bản JDK nào đó trên server ảođể build
+      with:
+        java-version: '24'         # Khai báo sử dụng phiên bản JDK 24 để build, có thể chọn version khác
+        distribution: 'temurin'    # Khai báo sử dụng phiên bản biến thể JDK tên là "temurin"
+        cache: maven
+    - name: Build with Maven
+      run: mvn -B package --file pom.xml    # Quá trình build sẽ cần đến file cấu hình pom.xml. Gọi lệnh mvn huyền thoại - tự chạy Unit Test nếu có!!!
+      
+    - name: Distribute jar-war file    # Gửi file .jar .war đi đâu, CD/DevOps nhảy vào ...
+      run: mkdir staging && cp target/*.jar staging  # Tạo thư mục staging chứa file .jar .war sau khi build phục vụ cho việc download sản phẩm      
+     
+    - name: Make hyperlink to jar-war file    # Tạo hyperlink để download build 
+      uses: actions/upload-artifact@v4
+      with:
+          name: cham_em_ngoc_trinh_lay_jar    # Hyperlink để download build, app
+          path: staging
+
+# End of CI workflow file. 
+
+# BẠN CÓ THỂ HỌC THÊM CÁC LỆNH CỦA GITHUB ACTIONS ĐỂ LÀM TIẾP QUY TRÌNH CD/DEVOPS Ở ĐÂY, 
+# ĐỂ ĐẨY CÁI OUTPUT, APP, BUILD SANG CÁC SERVER KHÁC: STAGING SERVER, PRODUCTION SERVER...
+```
+
 
 -----
 ## References

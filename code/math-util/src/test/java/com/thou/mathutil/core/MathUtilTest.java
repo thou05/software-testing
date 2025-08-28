@@ -1,7 +1,9 @@
 package com.thou.mathutil.core;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
 
+import static com.thou.mathutil.core.MathUtil.getFactorial;
 import static org.junit.jupiter.api.Assertions.*;
 
 class MathUtilTest {
@@ -20,7 +22,7 @@ class MathUtilTest {
         int n = 0; //test thu tinh huong tu te dau vao, may phai chay dung
         long expected = 1; //hi vong 0! = 1
         //long actual = ; goi ham can test ben core/app chinh/code chinh
-        long actual = MathUtil.getFactorial(n);
+        long actual = getFactorial(n);
 
         //so sanh expected vs. actual dung xanh xanh do do, framework
         assertEquals(expected, actual);
@@ -29,12 +31,12 @@ class MathUtilTest {
         //neu khong giong => thay mau do den duong, ham y expected khong giong actual
 
         //gop them vai case thanh cong/dau vao ngon!! ham phai tinh ngon
-        assertEquals(1, MathUtil.getFactorial(1)); // 1! = 1
-        assertEquals(2,  MathUtil.getFactorial(2));
-        assertEquals(6,  MathUtil.getFactorial(3));
-        assertEquals(24,  MathUtil.getFactorial(4));
-        assertEquals(120,  MathUtil.getFactorial(5));
-        assertEquals(720,  MathUtil.getFactorial(6));
+        assertEquals(1, getFactorial(1)); // 1! = 1
+        assertEquals(2,  getFactorial(2));
+        assertEquals(6,  getFactorial(3));
+        assertEquals(24,  getFactorial(4));
+        assertEquals(120,  getFactorial(5));
+        assertEquals(720,  getFactorial(6));
     }
 
     /*ham getF() ta thiet ke co 2 tinh huong xu li
@@ -60,8 +62,25 @@ class MathUtilTest {
     @Test
     public void getFactorialGivenWrongArgumentThrowsException() {
         //assetThrows(tham so 1: loai ngoai le muon so sanh, tham so 2: doan code chay vang ra ngoai runnable
-        assertThrows(IllegalArgumentException.class, () -> MathUtil.getFactorial(-5));
-        assertThrows(IllegalArgumentException.class, () -> MathUtil.getFactorial(21));
+
+        //hàm nha tham so thu 2 la 1 cai obj co code implement fuctional interface Executable
+        //co 1 ham duy nhat ko code - ten la execute()
+
+        //cach 1
+        Executable exObj = new Executable() {
+            @Override
+            public void execute() throws Throwable {
+                getFactorial(-5);
+            }
+        };
+        assertThrows(IllegalArgumentException.class, exObj);
+
+        //cach 2: lambda
+        assertThrows(IllegalArgumentException.class, () -> getFactorial(-5));
+        assertThrows(IllegalArgumentException.class, () -> getFactorial(21));
+
+
+
     }
 
     //bat ngoai le, xem ham co nem ve ngoai le hay khong khi ca chon
@@ -70,7 +89,7 @@ class MathUtilTest {
     public void getFactorialGivenWrongArgumentThrowsException_TryCatch(){
         //chu dong kiem soat ngoai le
         try{
-            MathUtil.getFactorial(-5);
+            getFactorial(-5);
         } catch (Exception e) {
             //bat try-catch la JUnit se ra xanh do da chu dong kiem soat ngoai le
             //nhung khong chac ngoai le minh can co xuat hien hay ko?
